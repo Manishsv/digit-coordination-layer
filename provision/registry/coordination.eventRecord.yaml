@@ -1,0 +1,60 @@
+schemaCode: "coordination.eventRecord"
+definition:
+  $schema: "https://json-schema.org/draft/2020-12/schema"
+  type: "object"
+  additionalProperties: false
+  properties:
+    id:
+      type: "string"
+    eventType:
+      type: "string"
+    subjectEntityType:
+      type: "string"
+    subjectCanonicalId:
+      type: "string"
+    correlationId:
+      type: "string"
+    sourceSystem:
+      type: "string"
+    sourceEventId:
+      type: "string"
+    schemaRef:
+      type: "string"
+    payloadRef:
+      type: "string"
+    payloadSummary:
+      type: "string"
+    actor:
+      type: "string"
+    occurredAt:
+      type: "string"
+      format: "date-time"
+    recordedAt:
+      type: "string"
+      format: "date-time"
+    status:
+      type: "string"
+    metadata:
+      type: "object"
+      additionalProperties: true
+  required:
+    [
+      "id",
+      "eventType",
+      "subjectEntityType",
+      "subjectCanonicalId",
+      "correlationId",
+      "sourceSystem",
+      "actor",
+      "occurredAt",
+      "recordedAt",
+      "status",
+    ]
+  x-indexes:
+    - name: "idx_coord_event_subject"
+      fieldPath: "subjectCanonicalId"
+      method: "btree"
+    - fieldPath: "correlationId"
+      method: "btree"
+    - fieldPath: "eventType"
+      method: "btree"

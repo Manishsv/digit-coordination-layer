@@ -1,0 +1,18 @@
+schema:
+  code: "landdemo.demoCodes"
+  description: "Demo labels for service types, workflow actions, disputes, payments, verification"
+  isActive: true
+  definition:
+    $schema: "http://json-schema.org/draft-07/schema#"
+    type: "object"
+    required: ["category", "code", "label"]
+    x-unique:
+      - "category"
+      - "code"
+    properties:
+      category:
+        type: "string"
+      code:
+        type: "string"
+      label:
+        type: "string"

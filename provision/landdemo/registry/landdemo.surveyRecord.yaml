@@ -1,0 +1,15 @@
+schemaCode: "landdemo.surveyRecord"
+definition:
+  $schema: "https://json-schema.org/draft/2020-12/schema"
+  type: "object"
+  additionalProperties: false
+  properties:
+    surveyRef: { type: "string" }
+    localParcelRef: { type: "string" }
+    villageCode: { type: "string" }
+    area: { type: "number" }
+    surveyStatus: { type: "string" }
+    fieldNotes: { type: "string" }
+    createdTime: { type: "string", format: "date-time" }
+    sourceSystem: { type: "string", const: "SURVEY" }
+  required: ["surveyRef", "localParcelRef", "villageCode", "surveyStatus", "createdTime", "sourceSystem"]

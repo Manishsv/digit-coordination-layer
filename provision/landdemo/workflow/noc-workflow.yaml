@@ -1,0 +1,57 @@
+workflow:
+  process:
+    name: "Land demo NOC"
+    code: "LDM_NOC"
+    description: "NOC review (demo)"
+    version: "1.0"
+    sla: 172800
+  states:
+    - code: "SUBMITTED"
+      name: "Submitted"
+      isInitial: true
+      isParallel: false
+      isJoin: false
+      sla: 86400
+    - code: "UNDER_REVIEW"
+      name: "Under review"
+      isInitial: false
+      isParallel: false
+      isJoin: false
+      sla: 86400
+    - code: "APPROVED"
+      name: "Approved"
+      isInitial: false
+      isParallel: false
+      isJoin: false
+      sla: 86400
+    - code: "REJECTED"
+      name: "Rejected"
+      isInitial: false
+      isParallel: false
+      isJoin: false
+      sla: 86400
+  actions:
+    - name: "SUBMIT"
+      currentState: "SUBMITTED"
+      nextState: "UNDER_REVIEW"
+      attributeValidation:
+        attributes:
+          roles: ["CITIZEN"]
+    - name: "REVIEW"
+      currentState: "SUBMITTED"
+      nextState: "UNDER_REVIEW"
+      attributeValidation:
+        attributes:
+          roles: ["VERIFIER"]
+    - name: "APPROVE"
+      currentState: "UNDER_REVIEW"
+      nextState: "APPROVED"
+      attributeValidation:
+        attributes:
+          roles: ["APPROVER"]
+    - name: "REJECT"
+      currentState: "UNDER_REVIEW"
+      nextState: "REJECTED"
+      attributeValidation:
+        attributes:
+          roles: ["APPROVER"]

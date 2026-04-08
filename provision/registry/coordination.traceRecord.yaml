@@ -1,0 +1,53 @@
+schemaCode: "coordination.traceRecord"
+definition:
+  $schema: "https://json-schema.org/draft/2020-12/schema"
+  type: "object"
+  additionalProperties: false
+  properties:
+    id:
+      type: "string"
+    traceType:
+      type: "string"
+    entityType:
+      type: "string"
+    canonicalId:
+      type: "string"
+    action:
+      type: "string"
+    actor:
+      type: "string"
+    sourceSystem:
+      type: "string"
+    occurredAt:
+      type: "string"
+      format: "date-time"
+    recordedAt:
+      type: "string"
+      format: "date-time"
+    relatedEventId:
+      type: "string"
+    relatedWorkflowStage:
+      type: "string"
+    relatedRuleVersion:
+      type: "string"
+    metadata:
+      type: "object"
+      additionalProperties: true
+  required:
+    [
+      "id",
+      "traceType",
+      "entityType",
+      "canonicalId",
+      "action",
+      "actor",
+      "sourceSystem",
+      "occurredAt",
+      "recordedAt",
+    ]
+  x-indexes:
+    - name: "idx_coord_trace_entity"
+      fieldPath: "canonicalId"
+      method: "btree"
+    - fieldPath: "relatedEventId"
+      method: "btree"

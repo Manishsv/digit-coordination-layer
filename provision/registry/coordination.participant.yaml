@@ -1,0 +1,49 @@
+schemaCode: "coordination.participant"
+definition:
+  $schema: "https://json-schema.org/draft/2020-12/schema"
+  type: "object"
+  additionalProperties: false
+  properties:
+    id:
+      type: "string"
+    participantType:
+      type: "string"
+    participantCode:
+      type: "string"
+    name:
+      type: "string"
+    organisation:
+      type: "string"
+    jurisdiction:
+      type: "string"
+    roleType:
+      type: "string"
+    endpointRef:
+      type: "string"
+    status:
+      type: "string"
+    effectiveFrom:
+      type: "string"
+      format: "date-time"
+    effectiveTo:
+      type: "string"
+      format: "date-time"
+    metadata:
+      type: "object"
+      additionalProperties: true
+  required:
+    [
+      "id",
+      "participantType",
+      "participantCode",
+      "name",
+      "jurisdiction",
+      "status",
+      "effectiveFrom",
+    ]
+  x-indexes:
+    - name: "idx_coord_participant_code"
+      fieldPath: "participantCode"
+      method: "btree"
+    - fieldPath: "jurisdiction"
+      method: "btree"

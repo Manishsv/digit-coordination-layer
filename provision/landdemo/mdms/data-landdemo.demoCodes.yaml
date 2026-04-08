@@ -1,0 +1,25 @@
+mdms:
+  - schemaCode: "landdemo.demoCodes"
+    uniqueIdentifier: "SERVICE.MUTATION"
+    isActive: true
+    data: { category: "SERVICE_TYPE", code: "MUTATION", label: "Mutation" }
+  - schemaCode: "landdemo.demoCodes"
+    uniqueIdentifier: "SERVICE.NOC"
+    isActive: true
+    data: { category: "SERVICE_TYPE", code: "NOC", label: "NOC" }
+  - schemaCode: "landdemo.demoCodes"
+    uniqueIdentifier: "WF.START_VERIFICATION"
+    isActive: true
+    data: { category: "WORKFLOW_ACTION", code: "START_VERIFICATION", label: "Start verification" }
+  - schemaCode: "landdemo.demoCodes"
+    uniqueIdentifier: "DISP.BOUNDARY"
+    isActive: true
+    data: { category: "DISPUTE_TYPE", code: "BOUNDARY", label: "Boundary dispute" }
+  - schemaCode: "landdemo.demoCodes"
+    uniqueIdentifier: "PAY.RECEIVED"
+    isActive: true
+    data: { category: "PAYMENT_STATUS", code: "RECEIVED", label: "Received" }
+  - schemaCode: "landdemo.demoCodes"
+    uniqueIdentifier: "VER.PENDING"
+    isActive: true
+    data: { category: "VERIFICATION_STATUS", code: "PENDING", label: "Pending" }

@@ -1,0 +1,14 @@
+schemaCode: "landdemo.registrationRecord"
+definition:
+  $schema: "https://json-schema.org/draft/2020-12/schema"
+  type: "object"
+  additionalProperties: false
+  properties:
+    deedRef: { type: "string" }
+    localParcelRef: { type: "string" }
+    registrationStatus: { type: "string" }
+    partyNames: { type: "string" }
+    registrationDate: { type: "string" }
+    createdTime: { type: "string", format: "date-time" }
+    sourceSystem: { type: "string", const: "REGISTRATION" }
+  required: ["deedRef", "localParcelRef", "registrationStatus", "createdTime", "sourceSystem"]

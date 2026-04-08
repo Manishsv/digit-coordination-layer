@@ -1,0 +1,45 @@
+workflow:
+  process:
+    name: "Land demo dispute"
+    code: "LDM_DISPUTE"
+    description: "Dispute case (demo)"
+    version: "1.0"
+    sla: 604800
+  states:
+    - code: "OPEN"
+      name: "Open"
+      isInitial: true
+      isParallel: false
+      isJoin: false
+      sla: 86400
+    - code: "UNDER_HEARING"
+      name: "Under hearing"
+      isInitial: false
+      isParallel: false
+      isJoin: false
+      sla: 86400
+    - code: "CLOSED"
+      name: "Closed"
+      isInitial: false
+      isParallel: false
+      isJoin: false
+      sla: 86400
+  actions:
+    - name: "OPEN_CASE"
+      currentState: "OPEN"
+      nextState: "UNDER_HEARING"
+      attributeValidation:
+        attributes:
+          roles: ["CITIZEN", "VERIFIER"]
+    - name: "SCHEDULE_HEARING"
+      currentState: "OPEN"
+      nextState: "UNDER_HEARING"
+      attributeValidation:
+        attributes:
+          roles: ["APPROVER"]
+    - name: "CLOSE_CASE"
+      currentState: "UNDER_HEARING"
+      nextState: "CLOSED"
+      attributeValidation:
+        attributes:
+          roles: ["APPROVER"]

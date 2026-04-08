@@ -1,0 +1,19 @@
+{
+  "description": "Create these as realm roles in the coordination Keycloak realm (Admin Console → Realm roles → Create role). Map them to users or service accounts.",
+  "roles": [
+    "COORDINATION_ADMIN",
+    "COORDINATION_WRITER",
+    "COORDINATION_READER",
+    "PARTICIPANT_ADMIN",
+    "AUTHORITY_ADMIN",
+    "SYSTEM_EMITTER"
+  ],
+  "role_mappings_hint": {
+    "COORDINATION_ADMIN": "Full access to all coordination APIs",
+    "COORDINATION_WRITER": "Resolve entities, create links, publish events, append traces",
+    "COORDINATION_READER": "Read links, timeline, authority resolution",
+    "PARTICIPANT_ADMIN": "POST /coordination/participant",
+    "AUTHORITY_ADMIN": "POST /coordination/authority",
+    "SYSTEM_EMITTER": "Publish events (typically machine clients); optional emitter checks against AuthorityRule"
+  }
+}

@@ -1,0 +1,14 @@
+schemaCode: "landdemo.gisReference"
+definition:
+  $schema: "https://json-schema.org/draft/2020-12/schema"
+  type: "object"
+  additionalProperties: false
+  properties:
+    gisRef: { type: "string" }
+    localParcelRef: { type: "string" }
+    polygonRef: { type: "string" }
+    mapSheet: { type: "string" }
+    geometryStatus: { type: "string" }
+    createdTime: { type: "string", format: "date-time" }
+    sourceSystem: { type: "string", const: "GIS" }
+  required: ["gisRef", "localParcelRef", "geometryStatus", "createdTime", "sourceSystem"]

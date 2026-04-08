@@ -1,0 +1,289 @@
+# Load with: digit create-mdms-data (or POST /mdms-v2/v2 with Mdms JSON array)
+mdms:
+  # --- ENTITY_TYPE ---
+  - schemaCode: "coordination.vocabulary"
+    uniqueIdentifier: "ENTITY_TYPE.PARCEL"
+    isActive: true
+    data:
+      category: "ENTITY_TYPE"
+      code: "Parcel"
+      label: "Parcel"
+      sortOrder: 10
+  - schemaCode: "coordination.vocabulary"
+    uniqueIdentifier: "ENTITY_TYPE.RECORD"
+    isActive: true
+    data:
+      category: "ENTITY_TYPE"
+      code: "Record"
+      label: "Land record"
+      sortOrder: 20
+  - schemaCode: "coordination.vocabulary"
+    uniqueIdentifier: "ENTITY_TYPE.APPLICATION"
+    isActive: true
+    data:
+      category: "ENTITY_TYPE"
+      code: "Application"
+      label: "Application"
+      sortOrder: 30
+  - schemaCode: "coordination.vocabulary"
+    uniqueIdentifier: "ENTITY_TYPE.CASE"
+    isActive: true
+    data:
+      category: "ENTITY_TYPE"
+      code: "Case"
+      label: "Case"
+      sortOrder: 40
+  - schemaCode: "coordination.vocabulary"
+    uniqueIdentifier: "ENTITY_TYPE.DOCUMENT"
+    isActive: true
+    data:
+      category: "ENTITY_TYPE"
+      code: "Document"
+      label: "Document"
+      sortOrder: 50
+  - schemaCode: "coordination.vocabulary"
+    uniqueIdentifier: "ENTITY_TYPE.PARTICIPANT"
+    isActive: true
+    data:
+      category: "ENTITY_TYPE"
+      code: "Participant"
+      label: "Participant"
+      sortOrder: 60
+  - schemaCode: "coordination.vocabulary"
+    uniqueIdentifier: "ENTITY_TYPE.MAPREF"
+    isActive: true
+    data:
+      category: "ENTITY_TYPE"
+      code: "MapRef"
+      label: "Map reference"
+      sortOrder: 70
+  # --- RELATION_TYPE ---
+  - schemaCode: "coordination.vocabulary"
+    uniqueIdentifier: "RELATION_TYPE.APPLICATION_TO_PARCEL"
+    isActive: true
+    data:
+      category: "RELATION_TYPE"
+      code: "APPLICATION_TO_PARCEL"
+      label: "Application to parcel"
+      sortOrder: 10
+  - schemaCode: "coordination.vocabulary"
+    uniqueIdentifier: "RELATION_TYPE.PARCEL_TO_RECORD"
+    isActive: true
+    data:
+      category: "RELATION_TYPE"
+      code: "PARCEL_TO_RECORD"
+      label: "Parcel to record"
+      sortOrder: 20
+  - schemaCode: "coordination.vocabulary"
+    uniqueIdentifier: "RELATION_TYPE.PARCEL_TO_MAP"
+    isActive: true
+    data:
+      category: "RELATION_TYPE"
+      code: "PARCEL_TO_MAP"
+      label: "Parcel to map ref"
+      sortOrder: 30
+  - schemaCode: "coordination.vocabulary"
+    uniqueIdentifier: "RELATION_TYPE.APPLICATION_TO_CASE"
+    isActive: true
+    data:
+      category: "RELATION_TYPE"
+      code: "APPLICATION_TO_CASE"
+      label: "Application to case"
+      sortOrder: 40
+  - schemaCode: "coordination.vocabulary"
+    uniqueIdentifier: "RELATION_TYPE.DOCUMENT_TO_APPLICATION"
+    isActive: true
+    data:
+      category: "RELATION_TYPE"
+      code: "DOCUMENT_TO_APPLICATION"
+      label: "Document to application"
+      sortOrder: 50
+  - schemaCode: "coordination.vocabulary"
+    uniqueIdentifier: "RELATION_TYPE.CASE_TO_TRACE"
+    isActive: true
+    data:
+      category: "RELATION_TYPE"
+      code: "CASE_TO_TRACE"
+      label: "Case to decision trace"
+      sortOrder: 60
+  # --- EVENT_TYPE ---
+  - schemaCode: "coordination.vocabulary"
+    uniqueIdentifier: "EVENT_TYPE.MUTATION_SUBMITTED"
+    isActive: true
+    data:
+      category: "EVENT_TYPE"
+      code: "MUTATION_SUBMITTED"
+      label: "Mutation submitted"
+      sortOrder: 10
+  - schemaCode: "coordination.vocabulary"
+    uniqueIdentifier: "EVENT_TYPE.VERIFICATION_STARTED"
+    isActive: true
+    data:
+      category: "EVENT_TYPE"
+      code: "VERIFICATION_STARTED"
+      label: "Verification started"
+      sortOrder: 20
+  - schemaCode: "coordination.vocabulary"
+    uniqueIdentifier: "EVENT_TYPE.MUTATION_APPROVED"
+    isActive: true
+    data:
+      category: "EVENT_TYPE"
+      code: "MUTATION_APPROVED"
+      label: "Mutation approved"
+      sortOrder: 30
+  - schemaCode: "coordination.vocabulary"
+    uniqueIdentifier: "EVENT_TYPE.RECORD_UPDATED"
+    isActive: true
+    data:
+      category: "EVENT_TYPE"
+      code: "RECORD_UPDATED"
+      label: "Record updated"
+      sortOrder: 40
+  - schemaCode: "coordination.vocabulary"
+    uniqueIdentifier: "EVENT_TYPE.NOC_SUBMITTED"
+    isActive: true
+    data:
+      category: "EVENT_TYPE"
+      code: "NOC_SUBMITTED"
+      label: "NOC submitted"
+      sortOrder: 50
+  - schemaCode: "coordination.vocabulary"
+    uniqueIdentifier: "EVENT_TYPE.NOC_APPROVED"
+    isActive: true
+    data:
+      category: "EVENT_TYPE"
+      code: "NOC_APPROVED"
+      label: "NOC approved"
+      sortOrder: 60
+  # --- PARTICIPANT_TYPE ---
+  - schemaCode: "coordination.vocabulary"
+    uniqueIdentifier: "PARTICIPANT_TYPE.SYSTEM"
+    isActive: true
+    data:
+      category: "PARTICIPANT_TYPE"
+      code: "SYSTEM"
+      label: "System"
+      sortOrder: 10
+  - schemaCode: "coordination.vocabulary"
+    uniqueIdentifier: "PARTICIPANT_TYPE.DEPARTMENT"
+    isActive: true
+    data:
+      category: "PARTICIPANT_TYPE"
+      code: "DEPARTMENT"
+      label: "Department"
+      sortOrder: 20
+  - schemaCode: "coordination.vocabulary"
+    uniqueIdentifier: "PARTICIPANT_TYPE.OFFICE"
+    isActive: true
+    data:
+      category: "PARTICIPANT_TYPE"
+      code: "OFFICE"
+      label: "Office"
+      sortOrder: 30
+  - schemaCode: "coordination.vocabulary"
+    uniqueIdentifier: "PARTICIPANT_TYPE.REGISTRAR"
+    isActive: true
+    data:
+      category: "PARTICIPANT_TYPE"
+      code: "REGISTRAR"
+      label: "Registrar"
+      sortOrder: 40
+  - schemaCode: "coordination.vocabulary"
+    uniqueIdentifier: "PARTICIPANT_TYPE.PARTNER"
+    isActive: true
+    data:
+      category: "PARTICIPANT_TYPE"
+      code: "PARTNER"
+      label: "Partner"
+      sortOrder: 50
+  # --- FACT_TYPE ---
+  - schemaCode: "coordination.vocabulary"
+    uniqueIdentifier: "FACT_TYPE.PARCEL_GEOMETRY"
+    isActive: true
+    data:
+      category: "FACT_TYPE"
+      code: "PARCEL_GEOMETRY"
+      label: "Parcel geometry"
+      sortOrder: 10
+  - schemaCode: "coordination.vocabulary"
+    uniqueIdentifier: "FACT_TYPE.LAND_RECORD"
+    isActive: true
+    data:
+      category: "FACT_TYPE"
+      code: "LAND_RECORD"
+      label: "Land record contents"
+      sortOrder: 20
+  - schemaCode: "coordination.vocabulary"
+    uniqueIdentifier: "FACT_TYPE.REGISTRATION_STATUS"
+    isActive: true
+    data:
+      category: "FACT_TYPE"
+      code: "REGISTRATION_STATUS"
+      label: "Registration status"
+      sortOrder: 30
+  - schemaCode: "coordination.vocabulary"
+    uniqueIdentifier: "FACT_TYPE.PAYMENT_STATUS"
+    isActive: true
+    data:
+      category: "FACT_TYPE"
+      code: "PAYMENT_STATUS"
+      label: "Payment status"
+      sortOrder: 40
+  - schemaCode: "coordination.vocabulary"
+    uniqueIdentifier: "FACT_TYPE.CASE_STATUS"
+    isActive: true
+    data:
+      category: "FACT_TYPE"
+      code: "CASE_STATUS"
+      label: "Case status"
+      sortOrder: 50
+  # --- STATUS ---
+  - schemaCode: "coordination.vocabulary"
+    uniqueIdentifier: "STATUS.ACTIVE"
+    isActive: true
+    data:
+      category: "STATUS"
+      code: "ACTIVE"
+      label: "Active"
+      sortOrder: 10
+  - schemaCode: "coordination.vocabulary"
+    uniqueIdentifier: "STATUS.PENDING"
+    isActive: true
+    data:
+      category: "STATUS"
+      code: "PENDING"
+      label: "Pending"
+      sortOrder: 20
+  - schemaCode: "coordination.vocabulary"
+    uniqueIdentifier: "STATUS.RESOLVED"
+    isActive: true
+    data:
+      category: "STATUS"
+      code: "RESOLVED"
+      label: "Resolved"
+      sortOrder: 30
+  - schemaCode: "coordination.vocabulary"
+    uniqueIdentifier: "STATUS.AMBIGUOUS"
+    isActive: true
+    data:
+      category: "STATUS"
+      code: "AMBIGUOUS"
+      label: "Ambiguous"
+      sortOrder: 40
+  - schemaCode: "coordination.vocabulary"
+    uniqueIdentifier: "STATUS.INACTIVE"
+    isActive: true
+    data:
+      category: "STATUS"
+      code: "INACTIVE"
+      label: "Inactive"
+      sortOrder: 50
+  # --- TRACE_TYPE (extension) ---
+  - schemaCode: "coordination.vocabulary"
+    uniqueIdentifier: "TRACE_TYPE.AUDIT"
+    isActive: true
+    data:
+      category: "TRACE_TYPE"
+      code: "AUDIT"
+      label: "Audit trace"
+      sortOrder: 10

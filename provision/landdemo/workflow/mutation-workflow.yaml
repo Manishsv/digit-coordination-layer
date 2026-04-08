@@ -1,0 +1,70 @@
+# Load with digit-cli workflow create (landdemo tenant JWT). Simplified mutation lifecycle.
+workflow:
+  process:
+    name: "Land demo mutation"
+    code: "LDM_MUTATION"
+    description: "Citizen mutation processing (demo)"
+    version: "1.0"
+    sla: 864000
+  states:
+    - code: "SUBMITTED"
+      name: "Submitted"
+      isInitial: true
+      isParallel: false
+      isJoin: false
+      sla: 86400
+    - code: "UNDER_VERIFICATION"
+      name: "Under verification"
+      isInitial: false
+      isParallel: false
+      isJoin: false
+      sla: 86400
+    - code: "APPROVED"
+      name: "Approved"
+      isInitial: false
+      isParallel: false
+      isJoin: false
+      sla: 86400
+    - code: "REJECTED"
+      name: "Rejected"
+      isInitial: false
+      isParallel: false
+      isJoin: false
+      sla: 86400
+    - code: "RECORD_UPDATED"
+      name: "Record updated"
+      isInitial: false
+      isParallel: false
+      isJoin: false
+      sla: 86400
+  actions:
+    - name: "SUBMIT"
+      currentState: "SUBMITTED"
+      nextState: "UNDER_VERIFICATION"
+      attributeValidation:
+        attributes:
+          roles: ["CITIZEN"]
+    - name: "START_VERIFICATION"
+      currentState: "SUBMITTED"
+      nextState: "UNDER_VERIFICATION"
+      attributeValidation:
+        attributes:
+          roles: ["VERIFIER"]
+    - name: "APPROVE"
+      currentState: "UNDER_VERIFICATION"
+      nextState: "APPROVED"
+      attributeValidation:
+        attributes:
+          roles: ["APPROVER"]
+    - name: "REJECT"
+      currentState: "UNDER_VERIFICATION"
+      nextState: "REJECTED"
+      attributeValidation:
+        attributes:
+          roles: ["APPROVER"]
+    - name: "UPDATE_RECORD"
+      currentState: "APPROVED"
+      nextState: "RECORD_UPDATED"
+      attributeValidation:
+        attributes:
+          roles: ["RECORD_OFFICER"]

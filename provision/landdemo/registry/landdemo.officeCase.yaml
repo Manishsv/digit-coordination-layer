@@ -1,0 +1,20 @@
+schemaCode: "landdemo.officeCase"
+definition:
+  $schema: "https://json-schema.org/draft/2020-12/schema"
+  type: "object"
+  additionalProperties: false
+  properties:
+    officeCaseNumber: { type: "string" }
+    applicationNumber: { type: "string" }
+    serviceType: { type: "string" }
+    assignedTo: { type: "string" }
+    workflowState: { type: "string" }
+    remarks: { type: "string" }
+    verificationStatus: { type: "string" }
+    approvalStatus: { type: "string" }
+    createdTime: { type: "string", format: "date-time" }
+    sourceSystem: { type: "string", const: "OFFICE" }
+  required: ["officeCaseNumber", "applicationNumber", "serviceType", "workflowState", "createdTime", "sourceSystem"]
+  x-indexes:
+    - fieldPath: "applicationNumber"
+      method: "btree"

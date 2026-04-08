@@ -1,0 +1,38 @@
+# Append these rows to coordination MDMS coordination.vocabulary (or merge with existing seed).
+mdms:
+  - schemaCode: "coordination.vocabulary"
+    uniqueIdentifier: "ENTITY_TYPE.PAYMENT"
+    isActive: true
+    data: { category: "ENTITY_TYPE", code: "Payment", label: "Payment", sortOrder: 80 }
+  - schemaCode: "coordination.vocabulary"
+    uniqueIdentifier: "ENTITY_TYPE.DEED"
+    isActive: true
+    data: { category: "ENTITY_TYPE", code: "Deed", label: "Deed", sortOrder: 90 }
+  - schemaCode: "coordination.vocabulary"
+    uniqueIdentifier: "RELATION_TYPE.APPLICATION_TO_DEED"
+    isActive: true
+    data: { category: "RELATION_TYPE", code: "APPLICATION_TO_DEED", label: "Application to deed", sortOrder: 70 }
+  - schemaCode: "coordination.vocabulary"
+    uniqueIdentifier: "RELATION_TYPE.APPLICATION_TO_PAYMENT"
+    isActive: true
+    data: { category: "RELATION_TYPE", code: "APPLICATION_TO_PAYMENT", label: "Application to payment", sortOrder: 80 }
+  - schemaCode: "coordination.vocabulary"
+    uniqueIdentifier: "RELATION_TYPE.PARCEL_TO_CASE"
+    isActive: true
+    data: { category: "RELATION_TYPE", code: "PARCEL_TO_CASE", label: "Parcel to case", sortOrder: 65 }
+  - schemaCode: "coordination.vocabulary"
+    uniqueIdentifier: "EVENT_TYPE.DEED_VERIFIED"
+    isActive: true
+    data: { category: "EVENT_TYPE", code: "DEED_VERIFIED", label: "Deed verified", sortOrder: 35 }
+  - schemaCode: "coordination.vocabulary"
+    uniqueIdentifier: "EVENT_TYPE.PAYMENT_RECEIVED"
+    isActive: true
+    data: { category: "EVENT_TYPE", code: "PAYMENT_RECEIVED", label: "Payment received", sortOrder: 70 }
+  - schemaCode: "coordination.vocabulary"
+    uniqueIdentifier: "EVENT_TYPE.DISPUTE_OPENED"
+    isActive: true
+    data: { category: "EVENT_TYPE", code: "DISPUTE_OPENED", label: "Dispute opened", sortOrder: 80 }
+  - schemaCode: "coordination.vocabulary"
+    uniqueIdentifier: "EVENT_TYPE.CASE_CLOSED"
+    isActive: true
+    data: { category: "EVENT_TYPE", code: "CASE_CLOSED", label: "Case closed", sortOrder: 90 }

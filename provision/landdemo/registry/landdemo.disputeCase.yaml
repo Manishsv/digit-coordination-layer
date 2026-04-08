@@ -1,0 +1,15 @@
+schemaCode: "landdemo.disputeCase"
+definition:
+  $schema: "https://json-schema.org/draft/2020-12/schema"
+  type: "object"
+  additionalProperties: false
+  properties:
+    disputeRef: { type: "string" }
+    localParcelRef: { type: "string" }
+    caseStatus: { type: "string" }
+    disputeType: { type: "string" }
+    hearingDate: { type: "string" }
+    remarks: { type: "string" }
+    createdTime: { type: "string", format: "date-time" }
+    sourceSystem: { type: "string", const: "DISPUTE" }
+  required: ["disputeRef", "localParcelRef", "caseStatus", "disputeType", "createdTime", "sourceSystem"]

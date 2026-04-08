@@ -1,0 +1,46 @@
+# Registry schema: canonical ID and local mapping row (coordination tenant).
+# Apply: digit create-registry-schema --file provision/registry/coordination.entityId.yaml
+schemaCode: "coordination.entityId"
+definition:
+  $schema: "https://json-schema.org/draft/2020-12/schema"
+  type: "object"
+  additionalProperties: false
+  properties:
+    id:
+      type: "string"
+      description: "Coordination record id (EID-*)"
+    entityType:
+      type: "string"
+    canonicalId:
+      type: "string"
+      description: "Stable cross-system id (e.g. PAR-*, APP-*)"
+    sourceSystem:
+      type: "string"
+    localId:
+      type: "string"
+    mappingKey:
+      type: "string"
+      description: "Normalized composite key for lookups (implementation field)"
+    aliasType:
+      type: "string"
+    status:
+      type: "string"
+    createdTime:
+      type: "string"
+      format: "date-time"
+    lastUpdatedTime:
+      type: "string"
+      format: "date-time"
+    metadata:
+      type: "object"
+      additionalProperties: true
+  required: ["id", "entityType", "canonicalId", "sourceSystem", "localId", "mappingKey", "status", "createdTime", "lastUpdatedTime"]
+  x-indexes:
+    - name: "idx_coord_entity_mapping_key"
+      fieldPath: "mappingKey"
+      method: "btree"
+    - name: "idx_coord_entity_canonical"
+      fieldPath: "canonicalId"
+      method: "btree"
+    - fieldPath: "entityType"
+      method: "btree"

@@ -1,0 +1,14 @@
+schemaCode: "landdemo.paymentRecord"
+definition:
+  $schema: "https://json-schema.org/draft/2020-12/schema"
+  type: "object"
+  additionalProperties: false
+  properties:
+    paymentRef: { type: "string" }
+    applicationNumber: { type: "string" }
+    amount: { type: "number" }
+    paymentStatus: { type: "string" }
+    receiptNumber: { type: "string" }
+    createdTime: { type: "string", format: "date-time" }
+    sourceSystem: { type: "string", const: "PAYMENT" }
+  required: ["paymentRef", "applicationNumber", "amount", "paymentStatus", "createdTime", "sourceSystem"]

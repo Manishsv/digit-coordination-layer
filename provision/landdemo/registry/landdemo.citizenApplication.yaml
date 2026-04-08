@@ -1,0 +1,19 @@
+schemaCode: "landdemo.citizenApplication"
+definition:
+  $schema: "https://json-schema.org/draft/2020-12/schema"
+  type: "object"
+  additionalProperties: false
+  properties:
+    applicationNumber: { type: "string" }
+    serviceType: { type: "string" }
+    localParcelRef: { type: "string" }
+    applicantName: { type: "string" }
+    applicantMobile: { type: "string" }
+    status: { type: "string" }
+    createdTime: { type: "string", format: "date-time" }
+    documents: { type: "array", items: { type: "string" } }
+    sourceSystem: { type: "string", const: "CITIZEN" }
+  required: ["applicationNumber", "serviceType", "localParcelRef", "applicantName", "status", "createdTime", "sourceSystem"]
+  x-indexes:
+    - fieldPath: "applicationNumber"
+      method: "btree"

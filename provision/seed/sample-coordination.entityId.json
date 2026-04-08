@@ -1,0 +1,17 @@
+{
+  "schemaCode": "coordination.entityId",
+  "comment": "Example row for digit create-registry-data --schema-code coordination.entityId --data '...'",
+  "data": {
+    "id": "EID-000001",
+    "entityType": "Application",
+    "canonicalId": "APP-000001",
+    "sourceSystem": "LRS-MUTATION",
+    "localId": "MUT-2026-00042",
+    "mappingKey": "APPLICATION|LRS-MUTATION|MUT-2026-00042",
+    "aliasType": "PRIMARY",
+    "status": "ACTIVE",
+    "createdTime": "2026-04-06T10:00:00Z",
+    "lastUpdatedTime": "2026-04-06T10:00:00Z",
+    "metadata": {}
+  }
+}

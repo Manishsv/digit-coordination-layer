@@ -1,0 +1,51 @@
+schemaCode: "coordination.authorityRule"
+definition:
+  $schema: "https://json-schema.org/draft/2020-12/schema"
+  type: "object"
+  additionalProperties: false
+  properties:
+    id:
+      type: "string"
+    factType:
+      type: "string"
+    authoritativeParticipantId:
+      type: "string"
+    jurisdiction:
+      type: "string"
+    effectiveFrom:
+      type: "string"
+      format: "date-time"
+    effectiveTo:
+      type: "string"
+      format: "date-time"
+    allowedEmitters:
+      type: "array"
+      items:
+        type: "string"
+    allowedApprovers:
+      type: "array"
+      items:
+        type: "string"
+    verificationMode:
+      type: "string"
+    status:
+      type: "string"
+    metadata:
+      type: "object"
+      additionalProperties: true
+  required:
+    [
+      "id",
+      "factType",
+      "authoritativeParticipantId",
+      "jurisdiction",
+      "effectiveFrom",
+      "verificationMode",
+      "status",
+    ]
+  x-indexes:
+    - name: "idx_coord_auth_fact"
+      fieldPath: "factType"
+      method: "btree"
+    - fieldPath: "jurisdiction"
+      method: "btree"

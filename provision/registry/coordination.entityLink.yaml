@@ -1,0 +1,55 @@
+schemaCode: "coordination.entityLink"
+definition:
+  $schema: "https://json-schema.org/draft/2020-12/schema"
+  type: "object"
+  additionalProperties: false
+  properties:
+    id:
+      type: "string"
+    fromEntityType:
+      type: "string"
+    fromCanonicalId:
+      type: "string"
+    relationType:
+      type: "string"
+    toEntityType:
+      type: "string"
+    toCanonicalId:
+      type: "string"
+    sourceSystem:
+      type: "string"
+    status:
+      type: "string"
+    confidence:
+      type: "number"
+    createdTime:
+      type: "string"
+      format: "date-time"
+    lastUpdatedTime:
+      type: "string"
+      format: "date-time"
+    metadata:
+      type: "object"
+      additionalProperties: true
+  required:
+    [
+      "id",
+      "fromEntityType",
+      "fromCanonicalId",
+      "relationType",
+      "toEntityType",
+      "toCanonicalId",
+      "sourceSystem",
+      "status",
+      "createdTime",
+      "lastUpdatedTime",
+    ]
+  x-indexes:
+    - name: "idx_coord_link_from"
+      fieldPath: "fromCanonicalId"
+      method: "btree"
+    - name: "idx_coord_link_to"
+      fieldPath: "toCanonicalId"
+      method: "btree"
+    - fieldPath: "relationType"
+      method: "btree"
