@@ -1,21 +1,21 @@
-# Coordination DIGIT tenant setup
+# Tenant setup (examples)
 
-This layer adds a **coordination** account (tenant) that sits beside an existing land-records estate. It does not replace authoritative domain systems.
+These examples assume a **single tenant** representing a jurisdiction (e.g. a city). It does not replace authoritative domain systems.
 
 ## 1. Create the account
 
-Using [DIGIT CLI](https://github.com/digitnxt/digit-client-tools) (or your platform’s account API):
+Using [DIGIT CLI](https://github.com/digitnxt/digit-client-tools) (or your platform’s account API), create a tenant (jurisdiction), for example `CITY_A`:
 
 ```bash
-digit create-account --name Coordination --email coordination-admin@example.com --server http://localhost:8095
+digit create-account --name CityA --email city-admin@example.com --server http://localhost:8095
 ```
 
-Use an account/realm code your environment accepts (often uppercase, e.g. `COORDINATION`). MDMS audit columns limit realm length (VARCHAR(64) in typical stacks).
+Use an account/realm code your environment accepts (often uppercase, e.g. `CITY_A`). MDMS audit columns limit realm length (VARCHAR(64) in typical stacks).
 
 ## 2. Configure CLI context
 
 ```bash
-digit config set --server http://localhost:8095 --account COORDINATION --client-id auth-server --client-secret changeme --username coordination-admin@example.com --password default
+digit config set --server http://localhost:8095 --account CITY_A --client-id auth-server --client-secret changeme --username city-admin@example.com --password default
 ```
 
 Obtain a JWT (CLI login flow or Keycloak token endpoint) and export it for provisioning scripts.
@@ -32,6 +32,7 @@ For each file under `provision/registry/`:
 ```bash
 digit create-registry-schema --file provision/registry/coordination.entityId.yaml
 # ... repeat for entityLink, eventRecord, traceRecord, participant, authorityRule
+# ... and for governance.* schemas (rulesets, policy docs, traces, receipts, appeals, orders, authority directory)
 ```
 
 ## 5. Create IdGen templates
@@ -42,6 +43,6 @@ Run `provision/idgen/templates.sh` after setting `JWT`, `TENANT_ID`, `CLIENT_ID`
 
 Create the realm roles listed in `provision/keycloak/realm-roles-coordination.json` and assign them to human operators and service accounts that call the coordination APIs.
 
-## 7. Run the thin coordination service
+## 7. Run coordination + governance services
 
-See `coordination-service/README.md`. Point it at your Registry, MDMS, and IdGen base URLs. Clients send the same `Authorization`, `X-Tenant-ID`, and `X-Client-ID` headers they would use for other DIGIT services; the service forwards them when calling DIGIT.
+These live in `digit3/src/services/coordination` and `digit3/src/services/governance`. In local dev, start them via digit3 docker-compose.

@@ -1,0 +1,47 @@
+schemaCode: "governance.authorityDirectory"
+definition:
+  $schema: "https://json-schema.org/draft/2020-12/schema"
+  type: "object"
+  additionalProperties: false
+  properties:
+    authorityId:
+      type: "string"
+      minLength: 1
+    name:
+      type: "string"
+      minLength: 1
+    jurisdiction:
+      type: "string"
+      minLength: 1
+    roles:
+      type: "array"
+      items: { type: "string" }
+    publicKeys:
+      type: "array"
+      items:
+        type: "object"
+        additionalProperties: false
+        required: ["kid", "kty", "alg", "use", "publicKeyPem"]
+        properties:
+          kid: { type: "string", minLength: 1 }
+          kty: { type: "string", minLength: 1 }
+          alg: { type: "string", minLength: 1 }
+          use: { type: "string", minLength: 1 }
+          publicKeyPem: { type: "string", minLength: 1 }
+    status:
+      type: "string"
+      minLength: 1
+      description: "ACTIVE | INACTIVE"
+    createdAt:
+      type: "string"
+      format: "date-time"
+    createdBy:
+      type: "string"
+  required: ["authorityId", "name", "jurisdiction", "status", "createdAt", "createdBy"]
+  x-indexes:
+    - name: "idx_gov_authority_jurisdiction"
+      fieldPath: "jurisdiction"
+      method: "btree"
+    - fieldPath: "authorityId"
+      method: "btree"
+

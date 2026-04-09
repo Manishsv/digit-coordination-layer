@@ -1,0 +1,326 @@
+schemaCode: "governance.decisionTrace"
+definition:
+  $schema: "https://json-schema.org/draft/2020-12/schema"
+  type: "object"
+  additionalProperties: false
+  properties:
+    decisionId:
+      type: "string"
+      minLength: 1
+    decisionType:
+      type: "string"
+      minLength: 1
+    tenantId:
+      type: "string"
+      minLength: 1
+    correlationId:
+      type: "string"
+      minLength: 1
+    requestId:
+      type: "string"
+      minLength: 1
+    channel:
+      type: "string"
+
+    caseRef:
+      type: "object"
+      additionalProperties: false
+      required: ["system", "entityType", "entityId"]
+      properties:
+        system: { type: "string", minLength: 1 }
+        entityType: { type: "string", minLength: 1 }
+        entityId: { type: "string", minLength: 1 }
+        tenantId: { type: "string" }
+        version: { type: ["string", "number", "integer"] }
+    applicantRef:
+      type: "object"
+      additionalProperties: false
+      required: ["system", "entityType", "entityId"]
+      properties:
+        system: { type: "string", minLength: 1 }
+        entityType: { type: "string", minLength: 1 }
+        entityId: { type: "string", minLength: 1 }
+        tenantId: { type: "string" }
+        version: { type: ["string", "number", "integer"] }
+
+    actor:
+      type: "object"
+      additionalProperties: false
+      required: ["principalId", "principalType"]
+      properties:
+        principalId: { type: "string", minLength: 1 }
+        principalType: { type: "string", enum: ["user", "service"] }
+        roles:
+          type: "array"
+          items: { type: "string" }
+        clientId: { type: "string" }
+
+    ruleset:
+      type: "object"
+      additionalProperties: false
+      required: ["rulesetId", "version", "digest", "issuerAuthorityId"]
+      properties:
+        rulesetId: { type: "string", minLength: 1 }
+        version: { type: "string", minLength: 1 }
+        humanVersion: { type: "string" }
+        policyDocuments:
+          type: "array"
+          items:
+            type: "object"
+            additionalProperties: false
+            required: ["docType", "storage", "ref", "digest"]
+            properties:
+              docType: { type: "string" }
+              title: { type: "string" }
+              issuedBy: { type: "string" }
+              issuedAt: { type: "string", format: "date-time" }
+              jurisdiction: { type: "string" }
+              language: { type: "string" }
+              storage: { type: "string", enum: ["filestore", "registry", "other"] }
+              ref: { type: "string", minLength: 1 }
+              digest:
+                type: "object"
+                additionalProperties: false
+                required: ["alg", "value"]
+                properties:
+                  alg: { type: "string", minLength: 1 }
+                  value: { type: "string", minLength: 1 }
+              citations:
+                type: "array"
+                items:
+                  type: "object"
+                  additionalProperties: false
+                  required: ["label"]
+                  properties:
+                    label: { type: "string", minLength: 1 }
+                    page: { type: "integer", minimum: 1 }
+                    section: { type: "string" }
+                    clause: { type: "string" }
+                    quote: { type: "string" }
+        digest:
+          type: "object"
+          additionalProperties: false
+          required: ["alg", "value"]
+          properties:
+            alg: { type: "string", minLength: 1 }
+            value: { type: "string", minLength: 1 }
+        issuerAuthorityId: { type: "string", minLength: 1 }
+        signatureRef:
+          type: "object"
+          additionalProperties: false
+          required: ["kid", "alg", "signature"]
+          properties:
+            kid: { type: "string", minLength: 1 }
+            alg: { type: "string", minLength: 1 }
+            signature: { type: "string", minLength: 1 }
+        extraction:
+          type: "object"
+          additionalProperties: false
+          required: ["method"]
+          properties:
+            method: { type: "string", enum: ["ai", "manual", "mixed"] }
+            extractorName: { type: "string" }
+            extractorVersion: { type: "string" }
+            model: { type: "string" }
+            reportRef:
+              type: "object"
+              additionalProperties: false
+              required: ["storage", "ref", "digest"]
+              properties:
+                storage: { type: "string", enum: ["filestore", "registry", "other"] }
+                ref: { type: "string", minLength: 1 }
+                digest:
+                  type: "object"
+                  additionalProperties: false
+                  required: ["alg", "value"]
+                  properties:
+                    alg: { type: "string" }
+                    value: { type: "string" }
+            createdAt: { type: "string", format: "date-time" }
+
+    ruleExecutionId:
+      type: "string"
+    explanations:
+      type: "array"
+      items:
+        type: "object"
+        additionalProperties: false
+        required: ["ruleId", "matched"]
+        properties:
+          ruleId: { type: "string", minLength: 1 }
+          ruleVersion: { type: "string" }
+          matched: { type: "boolean" }
+          reason: { type: "string" }
+          outputs:
+            type: "object"
+            additionalProperties: true
+
+    facts:
+      type: "object"
+      additionalProperties: false
+      required: ["factsDigest"]
+      properties:
+        factsRefs:
+          type: "array"
+          items:
+            type: "object"
+            additionalProperties: false
+            required: ["system", "entityType", "entityId"]
+            properties:
+              system: { type: "string", minLength: 1 }
+              entityType: { type: "string", minLength: 1 }
+              entityId: { type: "string", minLength: 1 }
+              tenantId: { type: "string" }
+              version: { type: ["string", "number", "integer"] }
+              digest:
+                type: "object"
+                additionalProperties: false
+                required: ["alg", "value"]
+                properties:
+                  alg: { type: "string", minLength: 1 }
+                  value: { type: "string", minLength: 1 }
+        factsSnapshotRef:
+          type: "object"
+          additionalProperties: false
+          required: ["storage", "ref", "digest"]
+          properties:
+            storage: { type: "string", enum: ["filestore", "registry", "other"] }
+            ref: { type: "string", minLength: 1 }
+            digest:
+              type: "object"
+              additionalProperties: false
+              required: ["alg", "value"]
+              properties:
+                alg: { type: "string", minLength: 1 }
+                value: { type: "string", minLength: 1 }
+        factsDigest:
+          type: "object"
+          additionalProperties: false
+          required: ["alg", "value"]
+          properties:
+            alg: { type: "string", minLength: 1 }
+            value: { type: "string", minLength: 1 }
+
+    discretion:
+      type: "array"
+      items:
+        type: "object"
+        additionalProperties: false
+        required: ["type", "reason"]
+        properties:
+          type: { type: "string", enum: ["override", "exception", "manual"] }
+          reason: { type: "string", minLength: 1 }
+          authorizedBy: { type: "string" }
+          orderRef:
+            type: "object"
+            additionalProperties: false
+            required: ["system", "entityType", "entityId"]
+            properties:
+              system: { type: "string", minLength: 1 }
+              entityType: { type: "string", minLength: 1 }
+              entityId: { type: "string", minLength: 1 }
+              tenantId: { type: "string" }
+              version: { type: ["string", "number", "integer"] }
+          before: { type: "object", additionalProperties: true }
+          after: { type: "object", additionalProperties: true }
+
+    outcome:
+      type: "object"
+      additionalProperties: true
+      required: ["status"]
+      properties:
+        status: { type: "string", minLength: 1 }
+        decision: { type: ["string", "object"] }
+        effectiveFrom: { type: "string", format: "date-time" }
+        effectiveTo: { type: "string", format: "date-time" }
+
+    integrity:
+      type: "object"
+      additionalProperties: false
+      properties:
+        traceDigest:
+          type: "object"
+          additionalProperties: false
+          required: ["alg", "value"]
+          properties:
+            alg: { type: "string", minLength: 1 }
+            value: { type: "string", minLength: 1 }
+        signatureRef:
+          type: "object"
+          additionalProperties: false
+          required: ["kid", "alg", "signature"]
+          properties:
+            kid: { type: "string", minLength: 1 }
+            alg: { type: "string", minLength: 1 }
+            signature: { type: "string", minLength: 1 }
+
+    lineage:
+      type: "object"
+      additionalProperties: false
+      properties:
+        parentDecisionId: { type: "string" }
+        appealRef:
+          type: "object"
+          additionalProperties: false
+          required: ["system", "entityType", "entityId"]
+          properties:
+            system: { type: "string", minLength: 1 }
+            entityType: { type: "string", minLength: 1 }
+            entityId: { type: "string", minLength: 1 }
+            tenantId: { type: "string" }
+            version: { type: ["string", "number", "integer"] }
+        orderRef:
+          type: "object"
+          additionalProperties: false
+          required: ["system", "entityType", "entityId"]
+          properties:
+            system: { type: "string", minLength: 1 }
+            entityType: { type: "string", minLength: 1 }
+            entityId: { type: "string", minLength: 1 }
+            tenantId: { type: "string" }
+            version: { type: ["string", "number", "integer"] }
+
+    timestamp:
+      type: "string"
+      format: "date-time"
+
+    # Hash-chain additions (tamper-evident append-only log)
+    traceCanonicalJsonHash:
+      type: "string"
+      minLength: 1
+      description: "sha256 of canonical JSON serialization of this trace (excluding chain fields)."
+    prevTraceHash:
+      type: "string"
+      description: "Previous traceHash for this caseRef (empty for first)."
+    traceHash:
+      type: "string"
+      minLength: 1
+      description: "sha256(prevTraceHash + traceCanonicalJsonHash)."
+
+  required:
+    [
+      "decisionId",
+      "decisionType",
+      "tenantId",
+      "correlationId",
+      "requestId",
+      "caseRef",
+      "actor",
+      "ruleset",
+      "facts",
+      "outcome",
+      "timestamp",
+      "traceCanonicalJsonHash",
+      "traceHash",
+    ]
+  x-indexes:
+    - name: "idx_gov_trace_decision"
+      fieldPath: "decisionId"
+      method: "btree"
+    - fieldPath: "correlationId"
+      method: "btree"
+    - fieldPath: "caseRef.entityId"
+      method: "btree"
+    - fieldPath: "timestamp"
+      method: "btree"
+

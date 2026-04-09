@@ -1,0 +1,172 @@
+schemaCode: "governance.ruleset"
+definition:
+  $schema: "https://json-schema.org/draft/2020-12/schema"
+  type: "object"
+  additionalProperties: false
+  properties:
+    id:
+      type: "string"
+      minLength: 1
+    code:
+      type: "string"
+      minLength: 1
+      description: "Stable ruleset identifier (e.g. SBL_LICENSE)."
+    version:
+      type: "string"
+      minLength: 1
+      description: "Semantic version of the structured ruleset."
+    humanVersion:
+      type: "string"
+      description: "Human-readable policy version label (e.g. 'G.O. 42/2026 Rev 3')."
+    status:
+      type: "string"
+      minLength: 1
+      description: "DRAFT | ACTIVE | RETIRED"
+    effectiveFrom:
+      type: "string"
+      format: "date-time"
+    effectiveTo:
+      type: "string"
+      format: "date-time"
+    issuerAuthorityId:
+      type: "string"
+      minLength: 1
+    policyDocuments:
+      type: "array"
+      items:
+        type: "object"
+        additionalProperties: false
+        required: ["docType", "storage", "ref", "digest"]
+        properties:
+          docType:
+            type: "string"
+          title:
+            type: "string"
+          issuedBy:
+            type: "string"
+          issuedAt:
+            type: "string"
+            format: "date-time"
+          jurisdiction:
+            type: "string"
+          language:
+            type: "string"
+          storage:
+            type: "string"
+            enum: ["filestore", "registry", "other"]
+          ref:
+            type: "string"
+            minLength: 1
+          digest:
+            type: "object"
+            additionalProperties: false
+            required: ["alg", "value"]
+            properties:
+              alg:
+                type: "string"
+                minLength: 1
+              value:
+                type: "string"
+                minLength: 1
+          citations:
+            type: "array"
+            items:
+              type: "object"
+              additionalProperties: false
+              required: ["label"]
+              properties:
+                label:
+                  type: "string"
+                page:
+                  type: "integer"
+                  minimum: 1
+                section:
+                  type: "string"
+                clause:
+                  type: "string"
+                quote:
+                  type: "string"
+    extraction:
+      type: "object"
+      additionalProperties: false
+      required: ["method"]
+      properties:
+        method:
+          type: "string"
+          enum: ["ai", "manual", "mixed"]
+        extractorName:
+          type: "string"
+        extractorVersion:
+          type: "string"
+        model:
+          type: "string"
+        reportRef:
+          type: "object"
+          additionalProperties: false
+          required: ["storage", "ref", "digest"]
+          properties:
+            storage:
+              type: "string"
+              enum: ["filestore", "registry", "other"]
+            ref:
+              type: "string"
+              minLength: 1
+            digest:
+              type: "object"
+              additionalProperties: false
+              required: ["alg", "value"]
+              properties:
+                alg:
+                  type: "string"
+                value:
+                  type: "string"
+        createdAt:
+          type: "string"
+          format: "date-time"
+    yamlText:
+      type: "string"
+      description: "Human-authored YAML rules DSL (immutable once ACTIVE)."
+    compiledRules:
+      type: "object"
+      additionalProperties: true
+      description: "Compiled internal representation used by the decision engine."
+    digest:
+      type: "object"
+      additionalProperties: false
+      required: ["alg", "value"]
+      properties:
+        alg:
+          type: "string"
+          minLength: 1
+        value:
+          type: "string"
+          minLength: 1
+    signatureRef:
+      type: "object"
+      additionalProperties: false
+      required: ["kid", "alg", "signature"]
+      properties:
+        kid:
+          type: "string"
+          minLength: 1
+        alg:
+          type: "string"
+          minLength: 1
+        signature:
+          type: "string"
+          minLength: 1
+    createdAt:
+      type: "string"
+      format: "date-time"
+    createdBy:
+      type: "string"
+  required: ["id", "code", "version", "status", "issuerAuthorityId", "digest", "createdAt", "createdBy"]
+  x-indexes:
+    - name: "idx_gov_ruleset_code"
+      fieldPath: "code"
+      method: "btree"
+    - fieldPath: "status"
+      method: "btree"
+    - fieldPath: "createdAt"
+      method: "btree"
+

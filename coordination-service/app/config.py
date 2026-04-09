@@ -7,6 +7,7 @@ class Settings(BaseSettings):
     registry_base_url: str = "http://localhost:8085"
     mdms_base_url: str = "http://localhost:8084"
     idgen_base_url: str = "http://localhost:8080"
+    governance_base_url: str = "http://localhost:8098"
 
     coordination_db_path: str = "./data/coordination_index.db"
     idgen_org_variable: str = "REGISTRY"

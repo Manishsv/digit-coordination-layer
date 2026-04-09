@@ -1,0 +1,17 @@
+ruleset:
+  code: SBL_LICENSE
+  version: "1.0.0"
+inputs:
+  - facts.fireNocId
+rules:
+  - id: missingFireNoc
+    predicate: eq
+    args: { path: "facts.fireNocId", value: "" }
+    outcome: { status: "REJECTED", code: "MISSING_FIRE_NOC" }
+    reason: "Fire NOC missing"
+  - id: hasFireNoc
+    predicate: present
+    args: { path: "facts.fireNocId" }
+    outcome: { status: "APPROVED" }
+    reason: "Fire NOC present"
+

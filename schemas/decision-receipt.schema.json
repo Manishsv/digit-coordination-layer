@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://digit.example.org/schemas/decision-receipt.schema.json",
+  "title": "DecisionReceipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["receiptId", "decisionId", "tenantId", "issuedAt", "ruleset", "factsDigest", "outcome", "signature"],
+  "properties": {
+    "receiptId": { "type": "string", "minLength": 1 },
+    "decisionId": { "type": "string", "minLength": 1 },
+    "tenantId": { "type": "string", "minLength": 1 },
+
+    "caseRef": { "$ref": "#/$defs/EntityRef" },
+    "applicantRef": { "$ref": "#/$defs/EntityRef" },
+
+    "ruleset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rulesetId", "version", "digest", "issuerAuthorityId"],
+      "properties": {
+        "rulesetId": { "type": "string", "minLength": 1 },
+        "version": { "type": "string", "minLength": 1 },
+        "humanVersion": {
+          "type": "string",
+          "description": "Human-readable policy version label shown on the receipt (e.g. 'G.O. 42/2026 Rev 3')."
+        },
+        "policyDocuments": {
+          "type": "array",
+          "description": "Immutable references to the policy documents that justify these rules.",
+          "items": { "$ref": "#/$defs/PolicyDocumentRef" }
+        },
+        "digest": { "$ref": "#/$defs/Digest" },
+        "issuerAuthorityId": { "type": "string", "minLength": 1 }
+      }
+    },
+
+    "factsDigest": { "$ref": "#/$defs/Digest" },
+    "factsSnapshotRef": { "$ref": "#/$defs/SnapshotRef" },
+
+    "explanations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ruleId", "matched"],
+        "properties": {
+          "ruleId": { "type": "string", "minLength": 1 },
+          "matched": { "type": "boolean" },
+          "reason": { "type": "string" }
+        }
+      }
+    },
+
+    "outcome": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["status"],
+      "properties": {
+        "status": { "type": "string", "minLength": 1 },
+        "decision": { "type": ["string", "object"] },
+        "effectiveFrom": { "type": "string", "format": "date-time" },
+        "effectiveTo": { "type": "string", "format": "date-time" }
+      }
+    },
+
+    "receiptText": {
+      "type": "string",
+      "description": "Optional human-readable rendering; must be consistent with structured fields."
+    },
+
+    "issuedAt": { "type": "string", "format": "date-time" },
+
+    "signature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kid", "alg", "signature"],
+      "properties": {
+        "kid": { "type": "string", "minLength": 1 },
+        "alg": { "type": "string", "minLength": 1 },
+        "signature": { "type": "string", "minLength": 1 }
+      }
+    }
+  },
+  "$defs": {
+    "Digest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["alg", "value"],
+      "properties": {
+        "alg": { "type": "string", "minLength": 1 },
+        "value": { "type": "string", "minLength": 1 }
+      }
+    },
+    "EntityRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["system", "entityType", "entityId"],
+      "properties": {
+        "system": { "type": "string", "minLength": 1 },
+        "entityType": { "type": "string", "minLength": 1 },
+        "entityId": { "type": "string", "minLength": 1 },
+        "tenantId": { "type": "string" },
+        "version": { "type": ["string", "number", "integer"] }
+      }
+    },
+    "SnapshotRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["storage", "ref", "digest"],
+      "properties": {
+        "storage": { "type": "string", "enum": ["filestore", "registry", "other"] },
+        "ref": { "type": "string", "minLength": 1 },
+        "digest": { "$ref": "#/$defs/Digest" }
+      }
+    },
+    "PolicyDocumentRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["docType", "storage", "ref", "digest"],
+      "properties": {
+        "docType": { "type": "string" },
+        "title": { "type": "string" },
+        "issuedBy": { "type": "string" },
+        "issuedAt": { "type": "string", "format": "date-time" },
+        "jurisdiction": { "type": "string" },
+        "language": { "type": "string" },
+        "storage": { "type": "string", "enum": ["filestore", "registry", "other"] },
+        "ref": { "type": "string", "minLength": 1 },
+        "digest": { "$ref": "#/$defs/Digest" }
+      }
+    }
+  }
+}
+
