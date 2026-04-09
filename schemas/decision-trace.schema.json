@@ -1,0 +1,255 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://digit.example.org/schemas/decision-trace.schema.json",
+  "title": "DecisionTrace",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "decisionId",
+    "decisionType",
+    "tenantId",
+    "correlationId",
+    "requestId",
+    "caseRef",
+    "actor",
+    "ruleset",
+    "facts",
+    "outcome",
+    "timestamp"
+  ],
+  "properties": {
+    "decisionId": { "type": "string", "minLength": 1 },
+    "decisionType": { "type": "string", "minLength": 1 },
+    "tenantId": { "type": "string", "minLength": 1 },
+    "correlationId": { "type": "string", "minLength": 1 },
+    "requestId": { "type": "string", "minLength": 1 },
+    "channel": { "type": "string" },
+
+    "caseRef": { "$ref": "#/$defs/EntityRef" },
+    "applicantRef": { "$ref": "#/$defs/EntityRef" },
+
+    "actor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["principalId", "principalType"],
+      "properties": {
+        "principalId": { "type": "string", "minLength": 1 },
+        "principalType": { "type": "string", "enum": ["user", "service"] },
+        "roles": { "type": "array", "items": { "type": "string" } },
+        "clientId": { "type": "string" }
+      }
+    },
+
+    "ruleset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rulesetId", "version", "digest", "issuerAuthorityId"],
+      "properties": {
+        "rulesetId": { "type": "string", "minLength": 1 },
+        "version": { "type": "string", "minLength": 1 },
+        "humanVersion": {
+          "type": "string",
+          "description": "Human-readable policy version label (e.g. 'G.O. 42/2026 Rev 3' or 'Circular 2026-04 v1.2')."
+        },
+        "policyDocuments": {
+          "type": "array",
+          "description": "Immutable references to the source policy documents the ruleset was derived from (stored in Filestore or other storage).",
+          "items": { "$ref": "#/$defs/PolicyDocumentRef" }
+        },
+        "digest": { "$ref": "#/$defs/Digest" },
+        "issuerAuthorityId": { "type": "string", "minLength": 1 },
+        "signatureRef": { "$ref": "#/$defs/SignatureRef" },
+        "extraction": { "$ref": "#/$defs/ExtractionInfo" }
+      }
+    },
+
+    "ruleExecutionId": { "type": "string" },
+    "explanations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ruleId", "matched"],
+        "properties": {
+          "ruleId": { "type": "string", "minLength": 1 },
+          "ruleVersion": { "type": "string" },
+          "matched": { "type": "boolean" },
+          "reason": { "type": "string" },
+          "outputs": { "type": "object", "additionalProperties": true }
+        }
+      }
+    },
+
+    "facts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["factsDigest"],
+      "properties": {
+        "factsRefs": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/FactRef" }
+        },
+        "factsSnapshotRef": { "$ref": "#/$defs/SnapshotRef" },
+        "factsDigest": { "$ref": "#/$defs/Digest" }
+      }
+    },
+
+    "discretion": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "reason"],
+        "properties": {
+          "type": { "type": "string", "enum": ["override", "exception", "manual"] },
+          "reason": { "type": "string", "minLength": 1 },
+          "authorizedBy": { "type": "string" },
+          "orderRef": { "$ref": "#/$defs/EntityRef" },
+          "before": { "type": "object", "additionalProperties": true },
+          "after": { "type": "object", "additionalProperties": true }
+        }
+      }
+    },
+
+    "outcome": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["status"],
+      "properties": {
+        "status": { "type": "string", "minLength": 1 },
+        "decision": { "type": ["string", "object"] },
+        "effectiveFrom": { "type": "string", "format": "date-time" },
+        "effectiveTo": { "type": "string", "format": "date-time" }
+      }
+    },
+
+    "integrity": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "traceDigest": { "$ref": "#/$defs/Digest" },
+        "signatureRef": { "$ref": "#/$defs/SignatureRef" }
+      }
+    },
+
+    "lineage": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "parentDecisionId": { "type": "string" },
+        "appealRef": { "$ref": "#/$defs/EntityRef" },
+        "orderRef": { "$ref": "#/$defs/EntityRef" }
+      }
+    },
+
+    "timestamp": { "type": "string", "format": "date-time" }
+  },
+  "$defs": {
+    "Digest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["alg", "value"],
+      "properties": {
+        "alg": { "type": "string", "minLength": 1 },
+        "value": { "type": "string", "minLength": 1 }
+      }
+    },
+    "EntityRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["system", "entityType", "entityId"],
+      "properties": {
+        "system": { "type": "string", "minLength": 1 },
+        "entityType": { "type": "string", "minLength": 1 },
+        "entityId": { "type": "string", "minLength": 1 },
+        "tenantId": { "type": "string" },
+        "version": { "type": ["string", "number", "integer"] }
+      }
+    },
+    "FactRef": {
+      "allOf": [
+        { "$ref": "#/$defs/EntityRef" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "digest": { "$ref": "#/$defs/Digest" }
+          }
+        }
+      ]
+    },
+    "SnapshotRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["storage", "ref", "digest"],
+      "properties": {
+        "storage": { "type": "string", "enum": ["filestore", "registry", "other"] },
+        "ref": { "type": "string", "minLength": 1 },
+        "digest": { "$ref": "#/$defs/Digest" }
+      }
+    },
+    "SignatureRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kid", "alg", "signature"],
+      "properties": {
+        "kid": { "type": "string", "minLength": 1 },
+        "alg": { "type": "string", "minLength": 1 },
+        "signature": { "type": "string", "minLength": 1 }
+      }
+    },
+    "PolicyDocumentRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["docType", "storage", "ref", "digest"],
+      "properties": {
+        "docType": {
+          "type": "string",
+          "description": "E.g. ACT, RULE, GOVERNMENT_ORDER, CIRCULAR, GUIDELINE, ANNEXURE, AMENDMENT"
+        },
+        "title": { "type": "string" },
+        "issuedBy": { "type": "string" },
+        "issuedAt": { "type": "string", "format": "date-time" },
+        "jurisdiction": { "type": "string" },
+        "language": { "type": "string" },
+        "storage": { "type": "string", "enum": ["filestore", "registry", "other"] },
+        "ref": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Storage reference. For filestore this can be a fileStoreId or URL depending on deployment."
+        },
+        "digest": { "$ref": "#/$defs/Digest" },
+        "citations": {
+          "type": "array",
+          "description": "Optional pinpoint anchors used by the extractor/explanations (pages, sections, clauses).",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["label"],
+            "properties": {
+              "label": { "type": "string", "minLength": 1 },
+              "page": { "type": "integer", "minimum": 1 },
+              "section": { "type": "string" },
+              "clause": { "type": "string" },
+              "quote": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "ExtractionInfo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["method"],
+      "properties": {
+        "method": { "type": "string", "enum": ["ai", "manual", "mixed"] },
+        "extractorName": { "type": "string" },
+        "extractorVersion": { "type": "string" },
+        "model": { "type": "string", "description": "If method involves AI, record the model identifier used." },
+        "reportRef": { "$ref": "#/$defs/SnapshotRef", "description": "Pointer to extraction report (e.g. filestore) used for governance review." },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    }
+  }
+}
+

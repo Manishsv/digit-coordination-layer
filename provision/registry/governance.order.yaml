@@ -1,0 +1,46 @@
+schemaCode: "governance.order"
+definition:
+  $schema: "https://json-schema.org/draft/2020-12/schema"
+  type: "object"
+  additionalProperties: false
+  properties:
+    orderId:
+      type: "string"
+      minLength: 1
+    tenantId:
+      type: "string"
+      minLength: 1
+    appealId:
+      type: "string"
+      minLength: 1
+    decisionId:
+      type: "string"
+      minLength: 1
+    receiptId:
+      type: "string"
+      minLength: 1
+    issuedBy:
+      type: "string"
+      minLength: 1
+    outcome:
+      type: "string"
+      minLength: 1
+      description: "UPHOLD | MODIFY | REMAND"
+    instructions:
+      type: "string"
+    issuedAt:
+      type: "string"
+      format: "date-time"
+    metadata:
+      type: "object"
+      additionalProperties: true
+  required: ["orderId", "tenantId", "appealId", "decisionId", "receiptId", "issuedBy", "outcome", "issuedAt"]
+  x-indexes:
+    - name: "idx_gov_order_appeal"
+      fieldPath: "appealId"
+      method: "btree"
+    - fieldPath: "decisionId"
+      method: "btree"
+    - fieldPath: "issuedAt"
+      method: "btree"
+

@@ -1,0 +1,145 @@
+schemaCode: "governance.decisionReceipt"
+definition:
+  $schema: "https://json-schema.org/draft/2020-12/schema"
+  type: "object"
+  additionalProperties: false
+  properties:
+    receiptId:
+      type: "string"
+      minLength: 1
+    decisionId:
+      type: "string"
+      minLength: 1
+    tenantId:
+      type: "string"
+      minLength: 1
+
+    caseRef:
+      type: "object"
+      additionalProperties: false
+      required: ["system", "entityType", "entityId"]
+      properties:
+        system: { type: "string", minLength: 1 }
+        entityType: { type: "string", minLength: 1 }
+        entityId: { type: "string", minLength: 1 }
+        tenantId: { type: "string" }
+        version: { type: ["string", "number", "integer"] }
+    applicantRef:
+      type: "object"
+      additionalProperties: false
+      required: ["system", "entityType", "entityId"]
+      properties:
+        system: { type: "string", minLength: 1 }
+        entityType: { type: "string", minLength: 1 }
+        entityId: { type: "string", minLength: 1 }
+        tenantId: { type: "string" }
+        version: { type: ["string", "number", "integer"] }
+
+    ruleset:
+      type: "object"
+      additionalProperties: false
+      required: ["rulesetId", "version", "digest", "issuerAuthorityId"]
+      properties:
+        rulesetId: { type: "string", minLength: 1 }
+        version: { type: "string", minLength: 1 }
+        humanVersion: { type: "string" }
+        policyDocuments:
+          type: "array"
+          items:
+            type: "object"
+            additionalProperties: false
+            required: ["docType", "storage", "ref", "digest"]
+            properties:
+              docType: { type: "string" }
+              title: { type: "string" }
+              issuedBy: { type: "string" }
+              issuedAt: { type: "string", format: "date-time" }
+              jurisdiction: { type: "string" }
+              language: { type: "string" }
+              storage: { type: "string", enum: ["filestore", "registry", "other"] }
+              ref: { type: "string", minLength: 1 }
+              digest:
+                type: "object"
+                additionalProperties: false
+                required: ["alg", "value"]
+                properties:
+                  alg: { type: "string", minLength: 1 }
+                  value: { type: "string", minLength: 1 }
+        digest:
+          type: "object"
+          additionalProperties: false
+          required: ["alg", "value"]
+          properties:
+            alg: { type: "string", minLength: 1 }
+            value: { type: "string", minLength: 1 }
+        issuerAuthorityId: { type: "string", minLength: 1 }
+
+    factsDigest:
+      type: "object"
+      additionalProperties: false
+      required: ["alg", "value"]
+      properties:
+        alg: { type: "string", minLength: 1 }
+        value: { type: "string", minLength: 1 }
+    factsSnapshotRef:
+      type: "object"
+      additionalProperties: false
+      required: ["storage", "ref", "digest"]
+      properties:
+        storage: { type: "string", enum: ["filestore", "registry", "other"] }
+        ref: { type: "string", minLength: 1 }
+        digest:
+          type: "object"
+          additionalProperties: false
+          required: ["alg", "value"]
+          properties:
+            alg: { type: "string", minLength: 1 }
+            value: { type: "string", minLength: 1 }
+
+    explanations:
+      type: "array"
+      items:
+        type: "object"
+        additionalProperties: false
+        required: ["ruleId", "matched"]
+        properties:
+          ruleId: { type: "string", minLength: 1 }
+          matched: { type: "boolean" }
+          reason: { type: "string" }
+
+    outcome:
+      type: "object"
+      additionalProperties: true
+      required: ["status"]
+      properties:
+        status: { type: "string", minLength: 1 }
+        decision: { type: ["string", "object"] }
+        effectiveFrom: { type: "string", format: "date-time" }
+        effectiveTo: { type: "string", format: "date-time" }
+
+    receiptText:
+      type: "string"
+    issuedAt:
+      type: "string"
+      format: "date-time"
+    signature:
+      type: "object"
+      additionalProperties: false
+      required: ["kid", "alg", "signature"]
+      properties:
+        kid: { type: "string", minLength: 1 }
+        alg: { type: "string", minLength: 1 }
+        signature: { type: "string", minLength: 1 }
+
+  required: ["receiptId", "decisionId", "tenantId", "issuedAt", "ruleset", "factsDigest", "outcome", "signature"]
+  x-indexes:
+    - name: "idx_gov_receipt_id"
+      fieldPath: "receiptId"
+      method: "btree"
+    - fieldPath: "decisionId"
+      method: "btree"
+    - fieldPath: "caseRef.entityId"
+      method: "btree"
+    - fieldPath: "issuedAt"
+      method: "btree"
+

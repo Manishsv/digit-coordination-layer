@@ -1,6 +1,11 @@
 # Land Systems Coordination Demo
 
+> Note: coordination + governance services are now part of `digit3/src/services/*`.
+> This land demo remains as a reference example of the “coordination hourglass” pattern.
+
 Runnable reference demo: **multiple simulated land systems** share a **coordination tenant** for IDs, links, events, trace, and authority metadata. **Rich domain rows** live in the **landdemo** operational tenant (Registry). The **browser never calls DIGIT Registry/IdGen/MDMS directly**—only `land-demo-api` and `coordination-service`.
+
+> Cleanup note: if you no longer run the legacy Python services from this repo, see `docs/CLEANUP.md` to remove `.venv/` and other generated artifacts.
 
 ## What lives where
 

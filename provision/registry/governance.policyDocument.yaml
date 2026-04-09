@@ -1,0 +1,109 @@
+schemaCode: "governance.policyDocument"
+definition:
+  $schema: "https://json-schema.org/draft/2020-12/schema"
+  type: "object"
+  additionalProperties: false
+  properties:
+    id:
+      type: "string"
+      minLength: 1
+    docType:
+      type: "string"
+      minLength: 1
+    title:
+      type: "string"
+    issuedBy:
+      type: "string"
+    issuedAt:
+      type: "string"
+      format: "date-time"
+    jurisdiction:
+      type: "string"
+    language:
+      type: "string"
+    storage:
+      type: "string"
+      enum: ["filestore", "registry", "other"]
+    ref:
+      type: "string"
+      minLength: 1
+    digest:
+      type: "object"
+      additionalProperties: false
+      required: ["alg", "value"]
+      properties:
+        alg:
+          type: "string"
+          minLength: 1
+        value:
+          type: "string"
+          minLength: 1
+    citations:
+      type: "array"
+      items:
+        type: "object"
+        additionalProperties: false
+        required: ["label"]
+        properties:
+          label:
+            type: "string"
+            minLength: 1
+          page:
+            type: "integer"
+            minimum: 1
+          section:
+            type: "string"
+          clause:
+            type: "string"
+          quote:
+            type: "string"
+    extraction:
+      type: "object"
+      additionalProperties: false
+      required: ["method"]
+      properties:
+        method:
+          type: "string"
+          enum: ["ai", "manual", "mixed"]
+        extractorName:
+          type: "string"
+        extractorVersion:
+          type: "string"
+        model:
+          type: "string"
+        reportRef:
+          type: "object"
+          additionalProperties: false
+          required: ["storage", "ref", "digest"]
+          properties:
+            storage:
+              type: "string"
+              enum: ["filestore", "registry", "other"]
+            ref:
+              type: "string"
+              minLength: 1
+            digest:
+              type: "object"
+              additionalProperties: false
+              required: ["alg", "value"]
+              properties:
+                alg:
+                  type: "string"
+                value:
+                  type: "string"
+        createdAt:
+          type: "string"
+          format: "date-time"
+    createdAt:
+      type: "string"
+      format: "date-time"
+    createdBy:
+      type: "string"
+  required: ["id", "docType", "storage", "ref", "digest", "createdAt", "createdBy"]
+  x-indexes:
+    - name: "idx_gov_policy_digest"
+      fieldPath: "digest.value"
+      method: "btree"
+    - fieldPath: "createdAt"
+      method: "btree"
+

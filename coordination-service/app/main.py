@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Annotated, Any
 
+import httpx
 from fastapi import APIRouter, Depends, FastAPI, HTTPException, Query, Request
 from fastapi.responses import RedirectResponse
 from pydantic import BaseModel, Field
@@ -144,6 +145,7 @@ DOMAIN_TEMPLATES: dict[str, str] = {
     "Record": "coordination.domain.record",
     "Application": "coordination.domain.application",
     "Case": "coordination.domain.case",
+    "Applicant": "coordination.domain.applicant",
     "Document": "coordination.domain.document",
     "MapRef": "coordination.domain.mapref",
     "Participant": "coordination.prt",
@@ -306,6 +308,67 @@ class EventOut(BaseModel):
     traceId: str | None = None
     traceRegistryRecordId: str | None = None
     relatedParcelCanonicalId: str | None = None
+
+
+class GovernanceDecideIn(BaseModel):
+    correlationId: str
+    requestId: str
+    channel: str | None = None
+    applicantCanonicalId: str | None = None
+    rulesetId: str
+    rulesetVersion: str
+    factsSnapshot: dict[str, Any] = Field(default_factory=dict)
+
+
+class GovernanceDecideOut(BaseModel):
+    decisionId: str
+    receiptId: str
+    traceRegistryRecordId: str | None = None
+    receiptRegistryRecordId: str | None = None
+    outcome: dict[str, Any]
+
+
+def _safe_governance_compute(
+    settings: Settings,
+    headers: dict[str, str],
+    case_id: str,
+    body: GovernanceDecideIn,
+) -> dict[str, Any]:
+    url = f"{settings.governance_base_url.rstrip('/')}/governance/v1/decisions:compute"
+    payload: dict[str, Any] = {
+        "decisionType": "SBL_LICENSE",
+        "correlationId": body.correlationId,
+        "requestId": body.requestId,
+        "channel": body.channel,
+        "caseRef": {
+            "system": "coordination",
+            "entityType": "Case",
+            "entityId": case_id,
+            "tenantId": headers.get("X-Tenant-ID"),
+        },
+        "applicantRef": (
+            {
+                "system": "coordination",
+                "entityType": "Applicant",
+                "entityId": body.applicantCanonicalId,
+                "tenantId": headers.get("X-Tenant-ID"),
+            }
+            if body.applicantCanonicalId
+            else None
+        ),
+        "ruleset": {"rulesetId": body.rulesetId, "version": body.rulesetVersion},
+        "factsSnapshot": body.factsSnapshot,
+    }
+    if payload.get("applicantRef") is None:
+        payload.pop("applicantRef", None)
+    with httpx.Client(timeout=60.0) as c:
+        r = c.post(url, headers={**headers, "Content-Type": "application/json"}, json=payload)
+    if r.status_code >= 400:
+        raise HTTPException(status_code=502, detail=f"Governance compute {r.status_code}: {r.text}")
+    try:
+        return r.json()
+    except json.JSONDecodeError:
+        return {"_raw": r.text}
 
 
 def _emit_event_and_trace(
@@ -507,6 +570,19 @@ def publish_event(
     out = _emit_event_and_trace(digit, store, ctx.headers, body, settings)
     out.relatedParcelCanonicalId = related_parcel
     return out
+
+
+@coord_router.post("/v1/cases/{case_id}/governance:decide", response_model=GovernanceDecideOut)
+def governance_decide(
+    case_id: str,
+    body: GovernanceDecideIn,
+    ctx: Annotated[CoordinationContext, Depends(get_coordination_context)],
+    request: Request,
+):
+    require_writer(ctx.roles)
+    settings = _settings(request)
+    out = _safe_governance_compute(settings, ctx.headers, case_id, body)
+    return GovernanceDecideOut(**out)
 
 
 class TraceIn(BaseModel):

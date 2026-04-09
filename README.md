@@ -1,3 +1,21 @@
+# digit-coordination-layer (examples)
+
+This repository contains **reference examples, schemas, and runbooks** for using the DIGIT **coordination** + **governance** services.
+
+> Source-of-truth service implementations now live in `digit3/src/services/coordination` and `digit3/src/services/governance`.
+
+## What’s here
+
+- `docs/` — end-to-end runbooks
+- `provision/` — Registry schemas and IdGen template scripts used by the examples
+- `examples/` — runnable demo assets (rulesets, facts, curl scripts)
+- `docs/CLEANUP.md` — how to remove generated local artifacts
+
+## Quickstart (local, via digit3 docker-compose)
+
+1. Start digit3 (includes Registry, IdGen, MDMS, plus coordination+governance once wired into compose).
+2. Follow `docs/GOVERNANCE_DEMO_RUNBOOK.md`.
+
 # DIGIT land coordination tenant (configuration + thin service)
 
 **→ Full multi-system demo (UI + landdemo tenant + flows): see [DEMO_README.md](./DEMO_README.md).**

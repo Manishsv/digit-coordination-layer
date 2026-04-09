@@ -1,0 +1,44 @@
+schemaCode: "governance.appeal"
+definition:
+  $schema: "https://json-schema.org/draft/2020-12/schema"
+  type: "object"
+  additionalProperties: false
+  properties:
+    appealId:
+      type: "string"
+      minLength: 1
+    tenantId:
+      type: "string"
+      minLength: 1
+    decisionId:
+      type: "string"
+      minLength: 1
+    receiptId:
+      type: "string"
+      minLength: 1
+    filedBy:
+      type: "string"
+      minLength: 1
+    grounds:
+      type: "string"
+      minLength: 1
+    status:
+      type: "string"
+      minLength: 1
+      description: "FILED | UNDER_REVIEW | DISPOSED"
+    filedAt:
+      type: "string"
+      format: "date-time"
+    metadata:
+      type: "object"
+      additionalProperties: true
+  required: ["appealId", "tenantId", "decisionId", "receiptId", "filedBy", "grounds", "status", "filedAt"]
+  x-indexes:
+    - name: "idx_gov_appeal_receipt"
+      fieldPath: "receiptId"
+      method: "btree"
+    - fieldPath: "decisionId"
+      method: "btree"
+    - fieldPath: "filedAt"
+      method: "btree"
+
